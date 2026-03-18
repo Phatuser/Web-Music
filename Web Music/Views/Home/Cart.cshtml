@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Web_Music.Models.CartItem>
+
+<div class="container mt-5 py-5" style="min-height: 70vh;">
+    <h2 class="fw-bold mb-4"><i class="bi bi-cart3 me-2"></i>Giỏ hàng của bạn</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive shadow-sm rounded-3">
+            <table class="table align-middle bg-white mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 40%">Sản phẩm</th>
+                        <th>Giá</th>
+                        <th style="width: 15%">Số lượng</th>
+                        <th>Tổng</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="@item.ImageUrl" width="70" height="70" class="rounded me-3" style="object-fit: cover;">
+                                    <div>
+                                        <div class="fw-bold">@item.Name</div>
+                                        <small class="text-muted">Mã vé: #@item.MusicEventId</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@item.Price.ToString("N0") đ</td>
+                            <td>
+                                <div class="input-group input-group-sm" style="width: 100px;">
+                                    <button class="btn btn-outline-secondary" type="button">-</button>
+                                    <input type="text" class="form-control text-center" value="@item.Quantity" readonly>
+                                    <a asp-action="AddToCart" asp-route-id="@item.MusicEventId" class="btn btn-outline-secondary">+</a>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-primary">@((item.Price * item.Quantity).ToString("N0")) đ</td>
+                            <td>
+                                <a asp-action="RemoveFromCart" asp-route-id="@item.MusicEventId"
+                                   class="btn btn-outline-danger btn-sm" onclick="return confirm('Bạn muốn xóa vé này?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row mt-4 align-items-center">
+            <div class="col-md-6">
+                <a asp-action="Index" class="btn btn-outline-dark rounded-pill px-4">
+                    <i class="bi bi-arrow-left me-2"></i>Tiếp tục mua sắm
+                </a>
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="mb-3">
+                    <span class="text-muted">Tổng tiền thanh toán:</span>
+                    <h3 class="fw-bold text-danger d-inline ms-2">@Model.Sum(x => x.Price * x.Quantity).ToString("N0") đ</h3>
+                </div>
+                <a asp-action="Checkout" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow">
+                    THANH TOÁN NGAY <i class="bi bi-credit-card-2-front ms-2"></i>
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 border rounded-4 bg-light shadow-sm">
+            <i class="bi bi-cart-x display-1 text-muted"></i>
+            <h3 class="mt-4 fw-bold">Giỏ hàng đang trống</h3>
+            <p class="text-muted">Bạn chưa chọn vé nào. Hãy quay lại khám phá các sự kiện âm nhạc nhé!</p>
+            <a asp-action="Index" class="btn btn-primary rounded-pill px-5 mt-3">KHÁM PHÁ NGAY</a>
+        </div>
+    }
+</div>
